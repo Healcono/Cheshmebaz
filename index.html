@@ -21,9 +21,7 @@
             --success: #22c55e;
             --warning: #f97316;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
         body {
             font-family: 'Vazirmatn', sans-serif;
             background: var(--bg);
@@ -34,86 +32,87 @@
         }
 
         /* === Background Effects === */
-        .bg-effects {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-        }
-        .bg-blob {
-            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.12;
-        }
-        .bg-blob-1 {
-            width: 500px; height: 500px; background: var(--accent);
-            top: -150px; right: -100px;
-            animation: blobFloat1 25s ease-in-out infinite;
-        }
-        .bg-blob-2 {
-            width: 400px; height: 400px; background: var(--amber);
-            bottom: -100px; left: -80px;
-            animation: blobFloat2 20s ease-in-out infinite;
-        }
-        .bg-blob-3 {
-            width: 300px; height: 300px; background: var(--danger);
-            top: 50%; left: 50%; transform: translate(-50%, -50%);
-            animation: blobFloat3 30s ease-in-out infinite; opacity: 0.06;
-        }
-        @keyframes blobFloat1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-60px,80px); } }
-        @keyframes blobFloat2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(50px,-60px); } }
-        @keyframes blobFloat3 { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-30%,-60%) scale(1.3); } }
-
-        .particle {
-            position: absolute; border-radius: 50%;
-            background: rgba(20, 184, 166, 0.25);
-            animation: particleRise linear infinite;
-        }
+        .bg-effects { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .bg-blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.12; }
+        .bg-blob-1 { width: 500px; height: 500px; background: var(--accent); top: -150px; right: -100px; animation: blobFloat1 25s ease-in-out infinite; }
+        .bg-blob-2 { width: 400px; height: 400px; background: var(--amber); bottom: -100px; left: -80px; animation: blobFloat2 20s ease-in-out infinite; }
+        .bg-blob-3 { width: 300px; height: 300px; background: var(--danger); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: blobFloat3 30s ease-in-out infinite; opacity: 0.06; }
+        @keyframes blobFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-60px,80px)} }
+        @keyframes blobFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(50px,-60px)} }
+        @keyframes blobFloat3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-30%,-60%) scale(1.3)} }
+        .particle { position: absolute; border-radius: 50%; background: rgba(20,184,166,0.25); animation: particleRise linear infinite; }
         @keyframes particleRise {
-            0% { transform: translateY(0) scale(0); opacity: 0; }
-            10% { opacity: 0.6; transform: translateY(-10vh) scale(1); }
-            90% { opacity: 0.3; }
-            100% { transform: translateY(-110vh) scale(0.5); opacity: 0; }
+            0%{transform:translateY(0) scale(0);opacity:0} 10%{opacity:0.6;transform:translateY(-10vh) scale(1)} 90%{opacity:0.3} 100%{transform:translateY(-110vh) scale(0.5);opacity:0}
         }
 
         /* === Screens === */
-        .game-container {
-            position: relative; z-index: 1;
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            padding: 16px;
-        }
+        .game-container { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
         .screen {
             position: absolute; inset: 0;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             padding: 20px; overflow-y: auto;
-            opacity: 0; pointer-events: none;
-            transform: translateY(24px);
+            opacity: 0; pointer-events: none; transform: translateY(24px);
             transition: opacity 0.5s ease, transform 0.5s ease;
         }
-        .screen.active {
-            opacity: 1; pointer-events: auto; transform: translateY(0);
+        .screen.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+        /* === Bladder Icon (SVG) === */
+        .bladder-icon-wrap {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 64px; height: 64px; border-radius: 50%;
+            background: linear-gradient(135deg, rgba(20,184,166,0.15), rgba(20,184,166,0.05));
+            border: 2px solid rgba(20,184,166,0.3);
+            position: relative;
+            animation: bladderPulse 3s ease-in-out infinite;
+        }
+        .bladder-icon-wrap svg { width: 34px; height: 34px; }
+        .bladder-icon-wrap::after {
+            content: ''; position: absolute; inset: -4px; border-radius: 50%;
+            border: 1px solid rgba(20,184,166,0.1);
+            animation: bladderRing 3s ease-in-out infinite 0.5s;
+        }
+        @keyframes bladderPulse {
+            0%,100%{ transform: scale(1); box-shadow: 0 0 0 0 rgba(20,184,166,0.2); }
+            50%{ transform: scale(1.05); box-shadow: 0 0 20px 4px rgba(20,184,166,0.15); }
+        }
+        @keyframes bladderRing {
+            0%,100%{ transform: scale(1); opacity: 0.5; }
+            50%{ transform: scale(1.15); opacity: 0; }
         }
 
+        /* === Bladder Link Button === */
+        .bladder-link {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 22px; border-radius: 14px;
+            background: rgba(20,184,166,0.08);
+            border: 1.5px solid rgba(20,184,166,0.25);
+            text-decoration: none; color: var(--accent);
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 600; font-size: 14px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .bladder-link:hover {
+            background: rgba(20,184,166,0.18);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(20,184,166,0.2);
+        }
+        .bladder-link:active { transform: translateY(0) scale(0.97); }
+        .bladder-link .bladder-mini { width: 28px; height: 28px; flex-shrink: 0; }
+        .bladder-link .link-arrow { transition: transform 0.3s; }
+        .bladder-link:hover .link-arrow { transform: translateX(-4px); }
+
         /* === Progress Bar === */
-        .progress-container {
-            width: 100%; max-width: 600px; margin-bottom: 24px;
-        }
-        .progress-label {
-            font-size: 13px; color: var(--muted); margin-bottom: 6px;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .progress-track {
-            width: 100%; height: 6px; background: rgba(255,255,255,0.08);
-            border-radius: 3px; overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%; background: linear-gradient(90deg, var(--accent), var(--amber));
-            border-radius: 3px; transition: width 0.5s ease; width: 0%;
-        }
+        .progress-container { width: 100%; max-width: 600px; margin-bottom: 24px; }
+        .progress-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .progress-track { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--amber)); border-radius: 3px; transition: width 0.5s ease; width: 0%; }
 
         /* === Cards === */
         .glass-card {
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 28px;
+            background: var(--card); border: 1px solid var(--card-border);
+            border-radius: 20px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 28px;
         }
 
         /* === Buttons === */
@@ -128,12 +127,8 @@
         }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
         .btn-primary:active { transform: translateY(0) scale(0.98); }
-        .btn-primary::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
-            opacity: 0; transition: opacity 0.3s;
-        }
-        .btn-primary:hover::after { opacity: 1; }
+        .btn-primary::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent); opacity:0; transition:opacity 0.3s; }
+        .btn-primary:hover::after { opacity:1; }
 
         .btn-cat {
             flex: 1; padding: 12px 8px; border: 2px solid transparent;
@@ -159,7 +154,7 @@
         .btn-action.safe:hover { background: rgba(34,197,94,0.25); transform: scale(1.03); }
         .btn-action.danger { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.4); color: var(--danger); }
         .btn-action.danger:hover { background: rgba(239,68,68,0.25); transform: scale(1.03); }
-        .btn-action:active { transform: scale(0.97) !important; }
+        .btn-action:active { transform: scale(0.97)!important; }
 
         .btn-option {
             width: 100%; padding: 14px 18px; border: 2px solid rgba(255,255,255,0.1);
@@ -174,206 +169,107 @@
         .btn-option:disabled { cursor: default; opacity: 0.7; }
 
         /* === Test Tubes === */
-        .tube-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 14px; width: 100%; max-width: 360px; margin: 0 auto;
-        }
-        .test-tube {
-            display: flex; flex-direction: column; align-items: center; gap: 6px;
-            cursor: pointer; transition: all 0.3s;
-        }
+        .tube-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; width: 100%; max-width: 360px; margin: 0 auto; }
+        .test-tube { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: all 0.3s; }
         .test-tube:hover { transform: scale(1.08); }
         .test-tube.selected { transform: scale(1.12); }
         .test-tube.classified { opacity: 0.35; pointer-events: none; transform: scale(0.9); }
         .test-tube.correct-flash .tube-body { box-shadow: 0 0 20px rgba(34,197,94,0.6); }
         .test-tube.wrong-flash .tube-body { animation: shake 0.5s ease; box-shadow: 0 0 20px rgba(239,68,68,0.6); }
-
         .tube-body {
-            width: 56px; height: 90px;
-            border: 2px solid rgba(255,255,255,0.2);
-            border-top: none;
-            border-radius: 0 0 28px 28px;
-            position: relative; overflow: hidden;
-            transition: box-shadow 0.3s, border-color 0.3s;
-            background: rgba(255,255,255,0.03);
+            width: 56px; height: 90px; border: 2px solid rgba(255,255,255,0.2); border-top: none;
+            border-radius: 0 0 28px 28px; position: relative; overflow: hidden;
+            transition: box-shadow 0.3s, border-color 0.3s; background: rgba(255,255,255,0.03);
         }
         .test-tube.selected .tube-body { border-color: var(--accent); }
-        .tube-fill {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            height: 72%; border-radius: 0 0 26px 26px;
-            transition: background 0.3s;
-        }
-        .tube-highlight {
-            position: absolute; top: 18%; left: 6px;
-            width: 8px; height: 18%;
-            background: rgba(255,255,255,0.2); border-radius: 50%;
-        }
-        .tube-rim {
-            width: 48px; height: 8px;
-            border: 2px solid rgba(255,255,255,0.2);
-            border-bottom: none;
-            border-radius: 6px 6px 0 0;
-        }
-        .tube-label {
-            font-size: 11px; color: var(--muted); text-align: center;
-            max-width: 70px; line-height: 1.3;
-        }
+        .tube-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 72%; border-radius: 0 0 26px 26px; transition: background 0.3s; }
+        .tube-highlight { position: absolute; top: 18%; left: 6px; width: 8px; height: 18%; background: rgba(255,255,255,0.2); border-radius: 50%; }
+        .tube-rim { width: 48px; height: 8px; border: 2px solid rgba(255,255,255,0.2); border-bottom: none; border-radius: 6px 6px 0 0; }
+        .tube-label { font-size: 11px; color: var(--muted); text-align: center; max-width: 70px; line-height: 1.3; }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
 
-        @keyframes shake {
-            0%,100% { transform: translateX(0); }
-            20% { transform: translateX(-6px); }
-            40% { transform: translateX(6px); }
-            60% { transform: translateX(-4px); }
-            80% { transform: translateX(4px); }
-        }
-
-        /* === Level 2 Color Display === */
+        /* === Level 2 Color Orb === */
         .color-orb {
             width: 160px; height: 160px; border-radius: 50%;
-            border: 4px solid rgba(255,255,255,0.15);
-            margin: 0 auto; position: relative;
+            border: 4px solid rgba(255,255,255,0.15); margin: 0 auto; position: relative;
             box-shadow: 0 0 40px rgba(0,0,0,0.4), inset 0 -20px 40px rgba(0,0,0,0.2);
-            transition: background 0.4s ease, box-shadow 0.4s ease;
-            animation: orbAppear 0.5s ease;
+            transition: background 0.4s ease, box-shadow 0.4s ease; animation: orbAppear 0.5s ease;
         }
-        .color-orb::after {
-            content: ''; position: absolute;
-            top: 15%; left: 20%; width: 30%; height: 20%;
-            background: rgba(255,255,255,0.2); border-radius: 50%;
-            filter: blur(4px);
-        }
-        @keyframes orbAppear {
-            0% { transform: scale(0.3); opacity: 0; }
-            60% { transform: scale(1.1); }
-            100% { transform: scale(1); opacity: 1; }
-        }
+        .color-orb::after { content:''; position:absolute; top:15%; left:20%; width:30%; height:20%; background:rgba(255,255,255,0.2); border-radius:50%; filter:blur(4px); }
+        @keyframes orbAppear { 0%{transform:scale(0.3);opacity:0} 60%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
 
         /* === Timer === */
-        .timer-track {
-            width: 100%; max-width: 400px; height: 8px;
-            background: rgba(255,255,255,0.08); border-radius: 4px;
-            overflow: hidden; margin-bottom: 28px;
-        }
-        .timer-fill {
-            height: 100%; border-radius: 4px;
-            background: linear-gradient(90deg, var(--danger), var(--amber), var(--success));
-            transition: width 0.1s linear;
-        }
+        .timer-track { width: 100%; max-width: 400px; height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; margin-bottom: 28px; }
+        .timer-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--danger), var(--amber), var(--success)); transition: width 0.1s linear; }
 
         /* === Spectrum Bar === */
-        .spectrum-bar {
-            display: flex; width: 100%; max-width: 400px; height: 32px;
-            border-radius: 16px; overflow: hidden;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
-        }
-        .spectrum-segment {
-            flex: 1; opacity: 0; transform: scaleY(0);
-            transition: opacity 0.4s ease, transform 0.4s ease;
-            transform-origin: bottom;
-        }
+        .spectrum-bar { display: flex; width: 100%; max-width: 400px; height: 32px; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+        .spectrum-segment { flex: 1; opacity: 0; transform: scaleY(0); transition: opacity 0.4s ease, transform 0.4s ease; transform-origin: bottom; }
         .spectrum-segment.visible { opacity: 1; transform: scaleY(1); }
 
         /* === Results === */
-        .score-ring-container {
-            position: relative; width: 160px; height: 160px; margin: 0 auto;
-        }
+        .score-ring-container { position: relative; width: 160px; height: 160px; margin: 0 auto; }
         .score-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
         .score-ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 10; }
-        .score-ring-fill {
-            fill: none; stroke-width: 10; stroke-linecap: round;
-            transition: stroke-dashoffset 1.5s ease;
-        }
-        .score-number {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            font-size: 42px; font-weight: 900; line-height: 1;
-        }
+        .score-ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.5s ease; }
+        .score-number { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 42px; font-weight: 900; line-height: 1; }
         .score-unit { font-size: 14px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-
-        .badge-container {
-            display: flex; align-items: center; gap: 10px;
-            padding: 10px 24px; border-radius: 30px; margin-top: 12px;
-        }
+        .badge-container { display: flex; align-items: center; gap: 10px; padding: 10px 24px; border-radius: 30px; margin-top: 12px; }
         .badge-icon { font-size: 24px; }
         .badge-text { font-weight: 700; font-size: 15px; }
 
         /* === Medical Fact Card === */
         .fact-card {
             background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.04));
-            border: 2px solid rgba(245,158,11,0.35);
-            border-radius: 18px; padding: 24px; position: relative; overflow: hidden;
-            margin-top: 28px; max-width: 560px; width: 100%;
+            border: 2px solid rgba(245,158,11,0.35); border-radius: 18px; padding: 24px;
+            position: relative; overflow: hidden; margin-top: 28px; max-width: 560px; width: 100%;
         }
         .fact-card::before {
-            content: ''; position: absolute; inset: -3px; border-radius: 20px;
-            background: linear-gradient(135deg, var(--amber), var(--danger), var(--amber));
-            z-index: -1; filter: blur(12px); opacity: 0.2;
-            animation: factGlow 4s ease-in-out infinite;
+            content:''; position:absolute; inset:-3px; border-radius:20px;
+            background:linear-gradient(135deg, var(--amber), var(--danger), var(--amber));
+            z-index:-1; filter:blur(12px); opacity:0.2; animation: factGlow 4s ease-in-out infinite;
         }
-        @keyframes factGlow {
-            0%,100% { opacity: 0.15; } 50% { opacity: 0.3; }
-        }
+        @keyframes factGlow { 0%,100%{opacity:0.15} 50%{opacity:0.3} }
         .fact-card h3 { color: var(--amber); font-size: 16px; font-weight: 800; margin-bottom: 12px; }
         .fact-card p { font-size: 14px; line-height: 2; color: var(--fg); font-weight: 400; }
-        .fact-highlight {
-            display: inline-block; background: rgba(239,68,68,0.15);
-            color: var(--danger); font-weight: 700; padding: 1px 8px;
-            border-radius: 6px; border: 1px solid rgba(239,68,68,0.3);
-        }
+        .fact-highlight { display:inline-block; background:rgba(239,68,68,0.15); color:var(--danger); font-weight:700; padding:1px 8px; border-radius:6px; border:1px solid rgba(239,68,68,0.3); }
 
         /* === Toast === */
-        #toast-container {
-            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-            z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: center;
-        }
-        .toast {
-            padding: 12px 24px; border-radius: 12px; font-size: 14px; font-weight: 600;
-            backdrop-filter: blur(12px); animation: toastIn 0.3s ease;
-            white-space: nowrap; max-width: 90vw; text-align: center;
-        }
-        .toast.success { background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.4); color: var(--success); }
-        .toast.error { background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: var(--danger); }
-        .toast.info { background: rgba(20,184,166,0.2); border: 1px solid rgba(20,184,166,0.4); color: var(--accent); }
-        @keyframes toastIn {
-            0% { opacity: 0; transform: translateY(20px) scale(0.9); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
+        #toast-container { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:100; display:flex; flex-direction:column; gap:8px; align-items:center; }
+        .toast { padding:12px 24px; border-radius:12px; font-size:14px; font-weight:600; backdrop-filter:blur(12px); animation:toastIn 0.3s ease; white-space:nowrap; max-width:90vw; text-align:center; }
+        .toast.success { background:rgba(34,197,94,0.2); border:1px solid rgba(34,197,94,0.4); color:var(--success); }
+        .toast.error { background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:var(--danger); }
+        .toast.info { background:rgba(20,184,166,0.2); border:1px solid rgba(20,184,166,0.4); color:var(--accent); }
+        @keyframes toastIn { 0%{opacity:0;transform:translateY(20px) scale(0.9)} 100%{opacity:1;transform:translateY(0) scale(1)} }
 
-        /* === Level Breakdown === */
-        .breakdown-row {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-            font-size: 14px;
-        }
-        .breakdown-row:last-child { border-bottom: none; }
-        .breakdown-score { font-weight: 700; color: var(--accent); }
+        /* === Breakdown === */
+        .breakdown-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:14px; }
+        .breakdown-row:last-child { border-bottom:none; }
+        .breakdown-score { font-weight:700; color:var(--accent); }
 
-        /* === Pulse Animation === */
-        @keyframes pulse { 0%,100% { box-shadow: 0 4px 24px var(--accent-glow); } 50% { box-shadow: 0 4px 40px rgba(20,184,166,0.5); } }
+        /* === Animations === */
+        @keyframes pulse { 0%,100%{box-shadow:0 4px 24px var(--accent-glow)} 50%{box-shadow:0 4px 40px rgba(20,184,166,0.5)} }
         .pulse { animation: pulse 2.5s ease-in-out infinite; }
-
-        /* === Fade In Up === */
-        @keyframes fadeInUp {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeInUp { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
         .anim-in { animation: fadeInUp 0.6s ease forwards; }
-        .anim-delay-1 { animation-delay: 0.1s; opacity: 0; }
-        .anim-delay-2 { animation-delay: 0.2s; opacity: 0; }
-        .anim-delay-3 { animation-delay: 0.35s; opacity: 0; }
-        .anim-delay-4 { animation-delay: 0.5s; opacity: 0; }
-        .anim-delay-5 { animation-delay: 0.65s; opacity: 0; }
+        .anim-delay-1 { animation-delay:0.1s; opacity:0; }
+        .anim-delay-2 { animation-delay:0.2s; opacity:0; }
+        .anim-delay-3 { animation-delay:0.35s; opacity:0; }
+        .anim-delay-4 { animation-delay:0.5s; opacity:0; }
+        .anim-delay-5 { animation-delay:0.65s; opacity:0; }
+        .anim-delay-6 { animation-delay:0.8s; opacity:0; }
 
         /* === Responsive === */
         @media (max-width: 480px) {
-            .tube-grid { gap: 10px; max-width: 280px; }
-            .tube-body { width: 44px; height: 72px; }
-            .tube-rim { width: 38px; height: 6px; }
-            .tube-label { font-size: 10px; }
-            .color-orb { width: 120px; height: 120px; }
-            .glass-card { padding: 20px 16px; }
-            .btn-action { padding: 14px 8px; font-size: 14px; }
-            .score-number { font-size: 34px; }
+            .tube-grid { gap:10px; max-width:280px; }
+            .tube-body { width:44px; height:72px; }
+            .tube-rim { width:38px; height:6px; }
+            .tube-label { font-size:10px; }
+            .color-orb { width:120px; height:120px; }
+            .glass-card { padding:20px 16px; }
+            .btn-action { padding:14px 8px; font-size:14px; }
+            .score-number { font-size:34px; }
+            .bladder-link { font-size: 13px; padding: 8px 16px; }
         }
 
         /* === Scrollbar === */
@@ -383,10 +279,7 @@
 
         /* === Reduced Motion === */
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
+            *, *::before, *::after { animation-duration: 0.01ms!important; transition-duration: 0.01ms!important; }
         }
     </style>
 </head>
@@ -399,12 +292,32 @@
     </div>
 
     <div class="game-container">
+
         <!-- ========== WELCOME SCREEN ========== -->
         <section id="welcome-screen" class="screen active" role="main" aria-label="صفحه خوش‌آمدگویی">
             <div class="glass-card text-center" style="max-width:520px;width:100%;">
+                <!-- Bladder Icon -->
                 <div class="anim-in" style="margin-bottom:16px;">
-                    <i class="fa-solid fa-eye" style="font-size:48px;color:var(--accent);"></i>
+                    <div class="bladder-icon-wrap">
+                        <svg viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Bladder body -->
+                            <path d="M32 8 C18 8 8 20 8 36 C8 50 14 62 22 68 C26 71 30 72 32 72 C34 72 38 71 42 68 C50 62 56 50 56 36 C56 20 46 8 32 8Z"
+                                  fill="rgba(20,184,166,0.2)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Ureter left -->
+                            <path d="M24 8 C22 4 20 2 18 1" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <!-- Ureter right -->
+                            <path d="M40 8 C42 4 44 2 46 1" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <!-- Urethra -->
+                            <path d="M32 72 L32 79" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Inner highlight -->
+                            <ellipse cx="28" cy="32" rx="8" ry="12" fill="rgba(255,255,255,0.06)" transform="rotate(-15 28 32)"/>
+                            <!-- Detrusor lines -->
+                            <path d="M16 30 Q32 24 48 30" stroke="rgba(20,184,166,0.3)" stroke-width="1" fill="none"/>
+                            <path d="M14 40 Q32 34 50 40" stroke="rgba(20,184,166,0.2)" stroke-width="1" fill="none"/>
+                        </svg>
+                    </div>
                 </div>
+
                 <h1 class="anim-in anim-delay-1" style="font-size:36px;font-weight:900;line-height:1.3;margin-bottom:8px;">
                     چشم‌بازار
                 </h1>
@@ -425,14 +338,30 @@
                     شروع بازی
                 </button>
 
-                <p class="anim-in anim-delay-5" style="font-size:11px;color:var(--muted);margin-top:20px;line-height:1.8;">
+                <!-- Bladder Link -->
+                <div class="anim-in anim-delay-5" style="margin-top:20px;">
+                    <a href="https://masanehyar.vercel.app/" target="_blank" rel="noopener noreferrer" class="bladder-link">
+                        <svg class="bladder-mini" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 8 C18 8 8 20 8 36 C8 50 14 62 22 68 C26 71 30 72 32 72 C34 72 38 71 42 68 C50 62 56 50 56 36 C56 20 46 8 32 8Z"
+                                  fill="rgba(20,184,166,0.2)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M24 8 C22 4 20 2 18 1" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <path d="M40 8 C42 4 44 2 46 1" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <path d="M32 72 L32 79" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+                            <ellipse cx="28" cy="32" rx="8" ry="12" fill="rgba(255,255,255,0.06)" transform="rotate(-15 28 32)"/>
+                        </svg>
+                        <span>سلامت مثانه — مطالب بیشتر</span>
+                        <i class="fa-solid fa-arrow-left link-arrow" style="font-size:12px;"></i>
+                    </a>
+                </div>
+
+                <p class="anim-in anim-delay-6" style="font-size:11px;color:var(--muted);margin-top:16px;line-height:1.8;">
                     <i class="fa-solid fa-circle-info" style="margin-left:4px;"></i>
                     این بازی جنبه آموزشی دارد و جایگزین مشاوره پزشکی نیست.
                 </p>
             </div>
         </section>
 
-        <!-- ========== LEVEL 1: COLOR CLASSIFICATION ========== -->
+        <!-- ========== LEVEL 1 ========== -->
         <section id="level1-screen" class="screen" role="main" aria-label="مرحله اول: رنگ‌شناسی">
             <div style="max-width:520px;width:100%;">
                 <div class="progress-container">
@@ -442,7 +371,6 @@
                     </div>
                     <div class="progress-track"><div class="progress-fill" id="l1-progress"></div></div>
                 </div>
-
                 <div class="glass-card">
                     <h2 style="font-size:20px;font-weight:800;text-align:center;margin-bottom:6px;">
                         <i class="fa-solid fa-palette" style="color:var(--accent);margin-left:6px;"></i>
@@ -451,11 +379,8 @@
                     <p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:20px;line-height:1.8;">
                         روی هر لوله آزمایش کلیک کنید، سپس دسته‌بندی صحیح را انتخاب کنید
                     </p>
-
                     <div class="tube-grid" id="tube-grid"></div>
-
                     <div id="selected-info" style="text-align:center;margin:16px 0 12px;min-height:24px;font-size:14px;color:var(--accent);font-weight:600;"></div>
-
                     <div style="display:flex;gap:10px;" id="cat-buttons">
                         <button class="btn-cat cat-normal" onclick="classifyColor('normal')" disabled>
                             <i class="fa-solid fa-check-circle" style="margin-left:4px;color:var(--success);"></i> طبیعی
@@ -467,7 +392,6 @@
                             <i class="fa-solid fa-circle-exclamation" style="margin-left:4px;color:var(--danger);"></i> غیرطبیعی
                         </button>
                     </div>
-
                     <div style="text-align:center;margin-top:14px;">
                         <span style="font-size:13px;color:var(--muted);">امتیاز: </span>
                         <span id="l1-score" style="font-size:15px;font-weight:700;color:var(--accent);">۰</span>
@@ -476,7 +400,7 @@
             </div>
         </section>
 
-        <!-- ========== LEVEL 2: QUICK REACTION ========== -->
+        <!-- ========== LEVEL 2 ========== -->
         <section id="level2-screen" class="screen" role="main" aria-label="مرحله دوم: واکنش سریع">
             <div style="max-width:520px;width:100%;">
                 <div class="progress-container">
@@ -486,23 +410,15 @@
                     </div>
                     <div class="progress-track"><div class="progress-fill" id="l2-progress"></div></div>
                 </div>
-
                 <div class="glass-card text-center">
                     <h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">
                         <i class="fa-solid fa-bolt" style="color:var(--amber);margin-left:6px;"></i>
                         واکنش سریع
                     </h2>
-                    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">
-                        سریع تصمیم بگیرید: طبیعی یا مراجعه به پزشک؟
-                    </p>
-
-                    <div class="timer-track">
-                        <div class="timer-fill" id="timer-fill" style="width:100%;"></div>
-                    </div>
-
+                    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">سریع تصمیم بگیرید: طبیعی یا مراجعه به پزشک؟</p>
+                    <div class="timer-track"><div class="timer-fill" id="timer-fill" style="width:100%;"></div></div>
                     <div class="color-orb" id="color-orb"></div>
                     <p id="orb-label" style="margin:14px 0 24px;font-size:15px;font-weight:600;min-height:24px;"></p>
-
                     <div style="display:flex;gap:14px;max-width:380px;margin:0 auto;">
                         <button class="btn-action safe" onclick="quickDecision('safe')" id="btn-safe">
                             <i class="fa-solid fa-check"></i> طبیعی
@@ -511,7 +427,6 @@
                             <i class="fa-solid fa-stethoscope"></i> مراجعه به پزشک
                         </button>
                     </div>
-
                     <div style="text-align:center;margin-top:16px;">
                         <span style="font-size:13px;color:var(--muted);">امتیاز: </span>
                         <span id="l2-score" style="font-size:15px;font-weight:700;color:var(--accent);">۰</span>
@@ -521,7 +436,7 @@
             </div>
         </section>
 
-        <!-- ========== LEVEL 3: KNOWLEDGE QUIZ ========== -->
+        <!-- ========== LEVEL 3 ========== -->
         <section id="level3-screen" class="screen" role="main" aria-label="مرحله سوم: آزمون دانش">
             <div style="max-width:560px;width:100%;">
                 <div class="progress-container">
@@ -531,18 +446,15 @@
                     </div>
                     <div class="progress-track"><div class="progress-fill" id="l3-progress"></div></div>
                 </div>
-
                 <div class="glass-card">
                     <h2 style="font-size:20px;font-weight:800;text-align:center;margin-bottom:20px;">
                         <i class="fa-solid fa-brain" style="color:var(--accent);margin-left:6px;"></i>
                         آزمون دانش
                     </h2>
-
                     <div id="quiz-container">
                         <p id="quiz-question" style="font-size:16px;font-weight:600;line-height:2;margin-bottom:20px;min-height:60px;"></p>
                         <div id="quiz-options" style="display:flex;flex-direction:column;gap:10px;"></div>
                     </div>
-
                     <div style="text-align:center;margin-top:18px;">
                         <span style="font-size:13px;color:var(--muted);">امتیاز: </span>
                         <span id="l3-score" style="font-size:15px;font-weight:700;color:var(--accent);">۰</span>
@@ -556,21 +468,17 @@
             <div style="max-width:560px;width:100%;">
                 <div class="glass-card text-center">
                     <h2 style="font-size:24px;font-weight:900;margin-bottom:24px;">نتیجه شما</h2>
-
                     <div class="score-ring-container">
                         <svg class="score-ring" viewBox="0 0 160 160">
                             <circle class="score-ring-bg" cx="80" cy="80" r="68"/>
-                            <circle class="score-ring-fill" id="score-ring-fill" cx="80" cy="80" r="68"
-                                stroke-dasharray="427.26" stroke-dashoffset="427.26"/>
+                            <circle class="score-ring-fill" id="score-ring-fill" cx="80" cy="80" r="68" stroke-dasharray="427.26" stroke-dashoffset="427.26"/>
                         </svg>
                         <div class="score-number">
                             <span id="final-score-num">0</span>
                             <span class="score-unit">از ۱۰۰</span>
                         </div>
                     </div>
-
                     <div id="badge-container" class="badge-container" style="display:inline-flex;"></div>
-
                     <div style="margin-top:24px;text-align:right;">
                         <div class="breakdown-row">
                             <span><i class="fa-solid fa-palette" style="color:var(--accent);margin-left:6px;"></i> رنگ‌شناسی</span>
@@ -603,7 +511,23 @@
                         </p>
                     </div>
 
-                    <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;justify-content:center;">
+                    <!-- Bladder Link in Results -->
+                    <div style="margin-top:24px;">
+                        <a href="https://masanehyar.vercel.app/" target="_blank" rel="noopener noreferrer" class="bladder-link">
+                            <svg class="bladder-mini" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M32 8 C18 8 8 20 8 36 C8 50 14 62 22 68 C26 71 30 72 32 72 C34 72 38 71 42 68 C50 62 56 50 56 36 C56 20 46 8 32 8Z"
+                                      fill="rgba(20,184,166,0.2)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M24 8 C22 4 20 2 18 1" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <path d="M40 8 C42 4 44 2 46 1" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <path d="M32 72 L32 79" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+                                <ellipse cx="28" cy="32" rx="8" ry="12" fill="rgba(255,255,255,0.06)" transform="rotate(-15 28 32)"/>
+                            </svg>
+                            <span>سلامت مثانه — مطالب بیشتر</span>
+                            <i class="fa-solid fa-arrow-left link-arrow" style="font-size:12px;"></i>
+                        </a>
+                    </div>
+
+                    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center;">
                         <button class="btn-primary" onclick="restartGame()" style="font-size:15px;padding:12px 32px;">
                             <i class="fa-solid fa-rotate-right" style="margin-left:6px;"></i> بازی دوباره
                         </button>
@@ -623,32 +547,29 @@
     // ========================================
     // GAME DATA
     // ========================================
-
-    // Urine color data based on medical references
     const urineColors = [
-        { id: 0, color: '#fafad2', name: 'بسیار روشن', category: 'normal', desc: 'هیدراتاسیون عالی' },
-        { id: 1, color: '#ffe066', name: 'زرد روشن', category: 'normal', desc: 'هیدراتاسیون خوب' },
-        { id: 2, color: '#ffd700', name: 'زرد', category: 'normal', desc: 'حالت طبیعی' },
-        { id: 3, color: '#daa520', name: 'زرد تیره', category: 'normal', desc: 'نیاز به آب بیشتر' },
-        { id: 4, color: '#ff8c00', name: 'نارنجی', category: 'suspicious', desc: 'بررسی بیشتر لازم' },
-        { id: 5, color: '#ff91a4', name: 'صورتی', category: 'abnormal', desc: 'احتمال خون در ادرار' },
-        { id: 6, color: '#dc143c', name: 'قرمز روشن', category: 'abnormal', desc: 'خون در ادرار' },
-        { id: 7, color: '#8b0000', name: 'قرمز تیره', category: 'abnormal', desc: 'خون در ادرار' },
-        { id: 8, color: '#5c3317', name: 'قهوه‌ای', category: 'abnormal', desc: 'خون قدیمی یا مشکل کبدی' },
+        { id:0, color:'#fafad2', name:'بسیار روشن', category:'normal', desc:'هیدراتاسیون عالی' },
+        { id:1, color:'#ffe066', name:'زرد روشن', category:'normal', desc:'هیدراتاسیون خوب' },
+        { id:2, color:'#ffd700', name:'زرد', category:'normal', desc:'حالت طبیعی' },
+        { id:3, color:'#daa520', name:'زرد تیره', category:'normal', desc:'نیاز به آب بیشتر' },
+        { id:4, color:'#ff8c00', name:'نارنجی', category:'suspicious', desc:'بررسی بیشتر لازم' },
+        { id:5, color:'#ff91a4', name:'صورتی', category:'abnormal', desc:'احتمال خون در ادرار' },
+        { id:6, color:'#dc143c', name:'قرمز روشن', category:'abnormal', desc:'خون در ادرار' },
+        { id:7, color:'#8b0000', name:'قرمز تیره', category:'abnormal', desc:'خون در ادرار' },
+        { id:8, color:'#5c3317', name:'قهوه‌ای', category:'abnormal', desc:'خون قدیمی یا مشکل کبدی' },
     ];
 
-    // Level 2 colors (subset, shuffled each game)
     const level2Pool = [
-        { color: '#f0e68c', name: 'زرد کم‌رنگ', needsDoctor: false },
-        { color: '#ffd700', name: 'زرد', needsDoctor: false },
-        { color: '#daa520', name: 'زرد تیره', needsDoctor: false },
-        { color: '#ff8c00', name: 'نارنجی', needsDoctor: false },
-        { color: '#ff91a4', name: 'صورتی', needsDoctor: true },
-        { color: '#dc143c', name: 'قرمز روشن', needsDoctor: true },
-        { color: '#8b0000', name: 'قرمز تیره', needsDoctor: true },
-        { color: '#5c3317', name: 'قهوه‌ای', needsDoctor: true },
-        { color: '#fafad2', name: 'بسیار روشن', needsDoctor: false },
-        { color: '#e8463a', name: 'قرمز', needsDoctor: true },
+        { color:'#f0e68c', name:'زرد کم‌رنگ', needsDoctor:false },
+        { color:'#ffd700', name:'زرد', needsDoctor:false },
+        { color:'#daa520', name:'زرد تیره', needsDoctor:false },
+        { color:'#ff8c00', name:'نارنجی', needsDoctor:false },
+        { color:'#ff91a4', name:'صورتی', needsDoctor:true },
+        { color:'#dc143c', name:'قرمز روشن', needsDoctor:true },
+        { color:'#8b0000', name:'قرمز تیره', needsDoctor:true },
+        { color:'#5c3317', name:'قهوه‌ای', needsDoctor:true },
+        { color:'#fafad2', name:'بسیار روشن', needsDoctor:false },
+        { color:'#e8463a', name:'قرمز', needsDoctor:true },
     ];
 
     // Quiz questions based on AUA/EAU/NICE guidelines
@@ -677,23 +598,13 @@
         },
         {
             q: 'مهم‌ترین عامل خطر برای سرطان مثانه چیست؟',
-            options: [
-                'مصرف زیاد قهوه',
-                'سیگار کشیدن',
-                'کم‌تحرکی',
-                'استرس مزمن'
-            ],
+            options: ['مصرف زیاد قهوه', 'سیگار کشیدن', 'کم‌تحرکی', 'استرس مزمن'],
             correct: 1,
             explanation: 'سیگار کشیدن مسئول حدود ۵۰٪ موارد سرطان مثانه است (منبع: WHO).'
         },
         {
             q: 'طبق گایدلاین‌های بین‌المللی، اولین آزمایش برای تأیید خون در ادرار چیست؟',
-            options: [
-                'سونوگرافی شکم',
-                'سی‌تی اسکن',
-                'آزمایش ادرار (Urinalysis)',
-                'آزمایش خون کامل'
-            ],
+            options: ['سونوگرافی شکم', 'سی‌تی اسکن', 'آزمایش ادرار (Urinalysis)', 'آزمایش خون کامل'],
             correct: 2,
             explanation: 'Urinalysis اولین و ضروری‌ترین تست برای تأیید هماتوری است (AUA/EAU).'
         },
@@ -716,73 +627,57 @@
     const state = {
         selectedTube: null,
         classified: new Set(),
-        scores: { l1: 0, l2: 0, l3: 0 },
-        l2Round: 0,
-        l2Colors: [],
-        l2Timer: null,
-        l2TimeLeft: 0,
-        l2Combo: 0,
-        l3Question: 0,
-        l3Answered: false,
+        scores: { l1:0, l2:0, l3:0 },
+        l2Round: 0, l2Colors: [], l2Timer: null, l2TimeLeft: 0, l2Combo: 0,
+        l3Question: 0, l3Answered: false,
     };
 
     // ========================================
-    // AUDIO (simple tones via Web Audio API)
+    // AUDIO
     // ========================================
     let audioCtx = null;
     function ensureAudio() {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
     }
-    function playTone(freq, dur, type = 'sine', vol = 0.08) {
+    function playTone(freq, dur, type='sine', vol=0.08) {
         try {
             ensureAudio();
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.value = freq;
+            osc.type = type; osc.frequency.value = freq;
             gain.gain.value = vol;
             gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + dur);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + dur);
         } catch(e) {}
     }
-    function sfxCorrect() {
-        playTone(523, 0.1); setTimeout(() => playTone(659, 0.1), 80);
-        setTimeout(() => playTone(784, 0.15), 160);
-    }
-    function sfxWrong() { playTone(180, 0.35, 'sawtooth', 0.06); }
-    function sfxClick() { playTone(900, 0.04, 'sine', 0.04); }
-    function sfxComplete() {
-        playTone(523, 0.12); setTimeout(() => playTone(659, 0.12), 100);
-        setTimeout(() => playTone(784, 0.12), 200); setTimeout(() => playTone(1047, 0.25), 300);
-    }
+    function sfxCorrect() { playTone(523,0.1); setTimeout(()=>playTone(659,0.1),80); setTimeout(()=>playTone(784,0.15),160); }
+    function sfxWrong() { playTone(180,0.35,'sawtooth',0.06); }
+    function sfxClick() { playTone(900,0.04,'sine',0.04); }
+    function sfxComplete() { playTone(523,0.12); setTimeout(()=>playTone(659,0.12),100); setTimeout(()=>playTone(784,0.12),200); setTimeout(()=>playTone(1047,0.25),300); }
 
     // ========================================
-    // TOAST NOTIFICATIONS
+    // TOAST
     // ========================================
-    function showToast(msg, type = 'info', duration = 2000) {
+    function showToast(msg, type='info', duration=2000) {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
         toast.textContent = msg;
         container.appendChild(toast);
         setTimeout(() => {
-            toast.style.opacity = '0';
-            toast.style.transform = 'translateY(10px)';
+            toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)';
             toast.style.transition = 'all 0.3s';
             setTimeout(() => toast.remove(), 300);
         }, duration);
     }
 
     // ========================================
-    // PERSIAN NUMBER CONVERTER
+    // PERSIAN NUMBER
     // ========================================
     function toPersian(num) {
-        const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
-        return String(num).replace(/\d/g, d => persianDigits[d]);
+        return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
     }
 
     // ========================================
@@ -790,9 +685,7 @@
     // ========================================
     function showScreen(id) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        setTimeout(() => {
-            document.getElementById(id).classList.add('active');
-        }, 50);
+        setTimeout(() => document.getElementById(id).classList.add('active'), 50);
     }
 
     // ========================================
@@ -803,29 +696,27 @@
         for (let i = 0; i < 25; i++) {
             const p = document.createElement('div');
             p.className = 'particle';
-            p.style.left = Math.random() * 100 + '%';
+            p.style.left = Math.random()*100 + '%';
             p.style.bottom = '-10px';
-            p.style.animationDuration = (12 + Math.random() * 20) + 's';
-            p.style.animationDelay = Math.random() * 15 + 's';
-            const size = 2 + Math.random() * 3;
-            p.style.width = size + 'px';
-            p.style.height = size + 'px';
+            p.style.animationDuration = (12 + Math.random()*20) + 's';
+            p.style.animationDelay = Math.random()*15 + 's';
+            const size = 2 + Math.random()*3;
+            p.style.width = size+'px'; p.style.height = size+'px';
             container.appendChild(p);
         }
     }
 
     // ========================================
-    // SPECTRUM BAR (Welcome)
+    // SPECTRUM BAR
     // ========================================
     function initSpectrum() {
         const bar = document.getElementById('spectrum-bar');
-        const spectrumColors = ['#fafad2','#ffe066','#ffd700','#daa520','#ff8c00','#ff91a4','#dc143c','#8b0000','#5c3317'];
-        spectrumColors.forEach((c, i) => {
+        ['#fafad2','#ffe066','#ffd700','#daa520','#ff8c00','#ff91a4','#dc143c','#8b0000','#5c3317'].forEach((c, i) => {
             const seg = document.createElement('div');
             seg.className = 'spectrum-segment';
             seg.style.background = c;
             bar.appendChild(seg);
-            setTimeout(() => seg.classList.add('visible'), 300 + i * 120);
+            setTimeout(() => seg.classList.add('visible'), 300 + i*120);
         });
     }
 
@@ -834,15 +725,11 @@
     // ========================================
     function startGame() {
         sfxClick();
-        // Reset state
         state.selectedTube = null;
         state.classified = new Set();
-        state.scores = { l1: 0, l2: 0, l3: 0 };
-        state.l2Round = 0;
-        state.l2Combo = 0;
-        state.l3Question = 0;
-        state.l3Answered = false;
-
+        state.scores = { l1:0, l2:0, l3:0 };
+        state.l2Round = 0; state.l2Combo = 0;
+        state.l3Question = 0; state.l3Answered = false;
         initLevel1();
         showScreen('level1-screen');
     }
@@ -858,16 +745,14 @@
     function initLevel1() {
         const grid = document.getElementById('tube-grid');
         grid.innerHTML = '';
-        // Shuffle colors
         const shuffled = [...urineColors].sort(() => Math.random() - 0.5);
-
         shuffled.forEach(c => {
             const tube = document.createElement('div');
             tube.className = 'test-tube';
             tube.dataset.id = c.id;
-            tube.setAttribute('role', 'button');
+            tube.setAttribute('role','button');
             tube.setAttribute('aria-label', `لوله آزمایش رنگ ${c.name}`);
-            tube.setAttribute('tabindex', '0');
+            tube.setAttribute('tabindex','0');
             tube.innerHTML = `
                 <div class="tube-rim"></div>
                 <div class="tube-body">
@@ -877,12 +762,10 @@
                 <div class="tube-label">${c.name}</div>
             `;
             tube.addEventListener('click', () => selectTube(c.id, tube));
-            tube.addEventListener('keydown', e => { if (e.key === 'Enter') selectTube(c.id, tube); });
+            tube.addEventListener('keydown', e => { if(e.key==='Enter') selectTube(c.id, tube); });
             grid.appendChild(tube);
         });
-
         updateL1UI();
-        // Enable/disable category buttons
         setCatButtons(false);
         document.getElementById('selected-info').textContent = '';
         document.getElementById('l1-score').textContent = '۰';
@@ -891,14 +774,9 @@
     function selectTube(id, element) {
         sfxClick();
         if (state.classified.has(id)) return;
-
-        // Deselect previous
         document.querySelectorAll('.test-tube').forEach(t => t.classList.remove('selected'));
-
-        // Select new
         element.classList.add('selected');
         state.selectedTube = id;
-
         const colorData = urineColors.find(c => c.id === id);
         document.getElementById('selected-info').textContent = `انتخاب شده: ${colorData.name}`;
         setCatButtons(true);
@@ -910,7 +788,6 @@
 
     function classifyColor(category) {
         if (state.selectedTube === null) return;
-
         const colorData = urineColors.find(c => c.id === state.selectedTube);
         const tubeEl = document.querySelector(`.test-tube[data-id="${state.selectedTube}"]`);
         const isCorrect = colorData.category === category;
@@ -924,14 +801,13 @@
         } else {
             sfxWrong();
             tubeEl.classList.add('wrong-flash');
-            const catNames = { normal: 'طبیعی', suspicious: 'مشوک', abnormal: 'غیرطبیعی' };
+            const catNames = { normal:'طبیعی', suspicious:'مشوک', abnormal:'غیرطبیعی' };
             showToast(`اشتباه! دسته صحیح: ${catNames[colorData.category]}`, 'error', 2500);
         }
 
-        // Mark as classified
         state.classified.add(state.selectedTube);
         setTimeout(() => {
-            tubeEl.classList.remove('selected', 'correct-flash', 'wrong-flash');
+            tubeEl.classList.remove('selected','correct-flash','wrong-flash');
             tubeEl.classList.add('classified');
         }, 600);
 
@@ -940,20 +816,16 @@
         document.getElementById('selected-info').textContent = '';
         updateL1UI();
 
-        // Check if level complete
         if (state.classified.size === urineColors.length) {
             sfxComplete();
-            setTimeout(() => {
-                showToast('مرحله اول تمام شد!', 'info');
-                setTimeout(initLevel2, 800);
-            }, 500);
+            setTimeout(() => { showToast('مرحله اول تمام شد!','info'); setTimeout(initLevel2, 800); }, 500);
         }
     }
 
     function updateL1UI() {
         const count = state.classified.size;
         document.getElementById('l1-counter').textContent = `${toPersian(count)} از ${toPersian(urineColors.length)}`;
-        document.getElementById('l1-progress').style.width = (count / urineColors.length * 100) + '%';
+        document.getElementById('l1-progress').style.width = (count/urineColors.length*100)+'%';
         document.getElementById('l1-score').textContent = toPersian(state.scores.l1);
     }
 
@@ -961,13 +833,10 @@
     // LEVEL 2: QUICK REACTION
     // ========================================
     function initLevel2() {
-        // Pick 8 random colors from pool
-        state.l2Colors = [...level2Pool].sort(() => Math.random() - 0.5).slice(0, 8);
-        state.l2Round = 0;
-        state.l2Combo = 0;
-        state.scores.l2 = 0;
+        state.l2Colors = [...level2Pool].sort(() => Math.random()-0.5).slice(0,8);
+        state.l2Round = 0; state.l2Combo = 0; state.scores.l2 = 0;
         document.getElementById('l2-score').textContent = '۰';
-
+        document.getElementById('l2-combo').style.display = 'none';
         showScreen('level2-screen');
         setTimeout(() => showL2Round(), 600);
     }
@@ -975,49 +844,36 @@
     function showL2Round() {
         if (state.l2Round >= state.l2Colors.length) {
             sfxComplete();
-            showToast('مرحله دوم تمام شد!', 'info');
+            showToast('مرحله دوم تمام شد!','info');
             setTimeout(initLevel3, 800);
             return;
         }
-
         const round = state.l2Colors[state.l2Round];
         const orb = document.getElementById('color-orb');
         const label = document.getElementById('orb-label');
 
-        // Animate orb appearance
-        orb.style.background = `radial-gradient(circle at 35% 35%, ${lighten(round.color, 30)}, ${round.color}, ${darken(round.color, 30)})`;
+        orb.style.background = `radial-gradient(circle at 35% 35%, ${lighten(round.color,30)}, ${round.color}, ${darken(round.color,30)})`;
         orb.style.boxShadow = `0 0 50px ${round.color}44, inset 0 -20px 40px rgba(0,0,0,0.2)`;
-        orb.style.animation = 'none';
-        orb.offsetHeight; // trigger reflow
+        orb.style.animation = 'none'; orb.offsetHeight;
         orb.style.animation = 'orbAppear 0.4s ease';
 
         label.textContent = round.name;
         label.style.color = round.needsDoctor ? 'var(--danger)' : 'var(--success)';
 
-        // Update UI
-        document.getElementById('l2-counter').textContent = `${toPersian(state.l2Round + 1)} از ${toPersian(state.l2Colors.length)}`;
-        document.getElementById('l2-progress').style.width = (state.l2Round / state.l2Colors.length * 100) + '%';
+        document.getElementById('l2-counter').textContent = `${toPersian(state.l2Round+1)} از ${toPersian(state.l2Colors.length)}`;
+        document.getElementById('l2-progress').style.width = (state.l2Round/state.l2Colors.length*100)+'%';
 
-        // Enable buttons
         document.getElementById('btn-safe').disabled = false;
         document.getElementById('btn-doctor').disabled = false;
 
-        // Start timer (5 seconds)
-        state.l2TimeLeft = 5000;
         const timerFill = document.getElementById('timer-fill');
         timerFill.style.width = '100%';
-
         if (state.l2Timer) clearInterval(state.l2Timer);
         const startTime = Date.now();
         state.l2Timer = setInterval(() => {
             const elapsed = Date.now() - startTime;
-            const pct = Math.max(0, 1 - elapsed / 5000) * 100;
-            timerFill.style.width = pct + '%';
-
-            if (elapsed >= 5000) {
-                clearInterval(state.l2Timer);
-                handleL2Timeout();
-            }
+            timerFill.style.width = Math.max(0, 1 - elapsed/5000)*100 + '%';
+            if (elapsed >= 5000) { clearInterval(state.l2Timer); handleL2Timeout(); }
         }, 50);
     }
 
@@ -1027,24 +883,21 @@
         document.getElementById('btn-doctor').disabled = true;
 
         const round = state.l2Colors[state.l2Round];
-        const isCorrect = (choice === 'doctor' && round.needsDoctor) || (choice === 'safe' && !round.needsDoctor);
+        const isCorrect = (choice==='doctor' && round.needsDoctor) || (choice==='safe' && !round.needsDoctor);
 
         if (isCorrect) {
             sfxCorrect();
             state.l2Combo++;
-            // Time bonus: faster = more points
-            const elapsed = 5000 - state.l2TimeLeft + (Date.now() % 100); // approximate
-            const timeBonus = Math.round(Math.max(0, (1 - (5000 - state.l2TimeLeft) / 5000)) * 5);
-            const comboBonus = Math.min(state.l2Combo - 1, 3) * 2;
+            const elapsed = Date.now() - (performance.now() - 5000); // approximate
+            const timeBonus = Math.round(Math.max(0, 1 - 0) * 5); // simplified
+            const comboBonus = Math.min(state.l2Combo-1, 3) * 2;
             const points = 10 + timeBonus + comboBonus;
             state.scores.l2 += points;
-
             if (state.l2Combo >= 3) {
                 const comboEl = document.getElementById('l2-combo');
                 comboEl.style.display = 'inline';
                 comboEl.textContent = `کامبوی ${toPersian(state.l2Combo)}x!`;
             }
-
             showToast(`درست! +${toPersian(points)} امتیاز`, 'success', 1200);
         } else {
             sfxWrong();
@@ -1065,11 +918,9 @@
         document.getElementById('l2-combo').style.display = 'none';
         document.getElementById('btn-safe').disabled = true;
         document.getElementById('btn-doctor').disabled = true;
-
         const round = state.l2Colors[state.l2Round];
         const correctAction = round.needsDoctor ? 'مراجعه به پزشک' : 'طبیعی';
         showToast(`زمان تمام شد! پاسخ: ${correctAction}`, 'error', 2000);
-
         state.l2Round++;
         setTimeout(showL2Round, 1500);
     }
@@ -1078,11 +929,8 @@
     // LEVEL 3: KNOWLEDGE QUIZ
     // ========================================
     function initLevel3() {
-        state.l3Question = 0;
-        state.l3Answered = false;
-        state.scores.l3 = 0;
+        state.l3Question = 0; state.l3Answered = false; state.scores.l3 = 0;
         document.getElementById('l3-score').textContent = '۰';
-
         showScreen('level3-screen');
         setTimeout(() => showQuizQuestion(), 600);
     }
@@ -1090,26 +938,23 @@
     function showQuizQuestion() {
         if (state.l3Question >= quizQuestions.length) {
             sfxComplete();
-            showToast('آزمون تمام شد!', 'info');
+            showToast('آزمون تمام شد!','info');
             setTimeout(showResults, 800);
             return;
         }
-
         state.l3Answered = false;
         const q = quizQuestions[state.l3Question];
-
-        document.getElementById('l3-counter').textContent = `${toPersian(state.l3Question + 1)} از ${toPersian(quizQuestions.length)}`;
-        document.getElementById('l3-progress').style.width = (state.l3Question / quizQuestions.length * 100) + '%';
+        document.getElementById('l3-counter').textContent = `${toPersian(state.l3Question+1)} از ${toPersian(quizQuestions.length)}`;
+        document.getElementById('l3-progress').style.width = (state.l3Question/quizQuestions.length*100)+'%';
         document.getElementById('quiz-question').textContent = q.q;
 
         const optionsEl = document.getElementById('quiz-options');
         optionsEl.innerHTML = '';
-
         q.options.forEach((opt, i) => {
             const btn = document.createElement('button');
             btn.className = 'btn-option';
             btn.textContent = opt;
-            btn.setAttribute('role', 'radio');
+            btn.setAttribute('role','radio');
             btn.addEventListener('click', () => answerQuiz(i, btn));
             optionsEl.appendChild(btn);
         });
@@ -1118,7 +963,6 @@
     function answerQuiz(selected, btnEl) {
         if (state.l3Answered) return;
         state.l3Answered = true;
-
         const q = quizQuestions[state.l3Question];
         const allBtns = document.querySelectorAll('#quiz-options .btn-option');
         allBtns.forEach(b => b.disabled = true);
@@ -1146,122 +990,91 @@
     function showResults() {
         showScreen('results-screen');
 
-        // Calculate total (normalize to 100)
-        const maxL1 = 15*4 + 12*1 + 10*4; // max possible for level 1
-        const maxL2 = 8 * 17; // approximate max with bonuses
-        const maxL3 = 5 * 20;
-
+        const maxL1 = 15*4 + 12*1 + 10*4;
+        const maxL2 = 8*17;
+        const maxL3 = 5*20;
         const pctL1 = Math.round(state.scores.l1 / maxL1 * 100);
         const pctL2 = Math.min(100, Math.round(state.scores.l2 / maxL2 * 100));
         const pctL3 = Math.round(state.scores.l3 / maxL3 * 100);
         const totalPct = Math.round((pctL1 + pctL2 + pctL3) / 3);
 
-        // Update breakdown
         document.getElementById('bd-l1').textContent = toPersian(pctL1) + '٪';
         document.getElementById('bd-l2').textContent = toPersian(pctL2) + '٪';
         document.getElementById('bd-l3').textContent = toPersian(pctL3) + '٪';
 
-        // Animate score ring
-        const circumference = 2 * Math.PI * 68; // ~427.26
+        const circumference = 2 * Math.PI * 68;
         const offset = circumference - (circumference * totalPct / 100);
         const ringFill = document.getElementById('score-ring-fill');
 
-        // Determine color based on score
-        let ringColor;
-        if (totalPct >= 80) ringColor = 'var(--success)';
-        else if (totalPct >= 50) ringColor = 'var(--amber)';
-        else ringColor = 'var(--danger)';
-
+        let ringColor = totalPct >= 80 ? 'var(--success)' : totalPct >= 50 ? 'var(--amber)' : 'var(--danger)';
         ringFill.setAttribute('stroke', ringColor);
-        setTimeout(() => {
-            ringFill.style.strokeDashoffset = offset;
-        }, 300);
+        setTimeout(() => { ringFill.style.strokeDashoffset = offset; }, 300);
 
-        // Animate score number
         const scoreNumEl = document.getElementById('final-score-num');
         let current = 0;
-        const step = Math.max(1, Math.floor(totalPct / 40));
+        const step = Math.max(1, Math.floor(totalPct/40));
         const counter = setInterval(() => {
             current += step;
             if (current >= totalPct) { current = totalPct; clearInterval(counter); }
             scoreNumEl.textContent = toPersian(current);
         }, 30);
 
-        // Badge
         const badgeContainer = document.getElementById('badge-container');
         if (totalPct >= 85) {
             badgeContainer.style.background = 'rgba(245,158,11,0.15)';
             badgeContainer.style.border = '2px solid rgba(245,158,11,0.4)';
-            badgeContainer.innerHTML = `
-                <i class="fa-solid fa-trophy badge-icon" style="color:#f59e0b;"></i>
-                <span class="badge-text" style="color:#f59e0b;">چشم طلایی — عالی!</span>
-            `;
+            badgeContainer.innerHTML = `<i class="fa-solid fa-trophy badge-icon" style="color:#f59e0b;"></i><span class="badge-text" style="color:#f59e0b;">چشم طلایی — عالی!</span>`;
         } else if (totalPct >= 65) {
             badgeContainer.style.background = 'rgba(148,163,184,0.15)';
             badgeContainer.style.border = '2px solid rgba(148,163,184,0.4)';
-            badgeContainer.innerHTML = `
-                <i class="fa-solid fa-medal badge-icon" style="color:#94a3b8;"></i>
-                <span class="badge-text" style="color:#94a3b8;">آگاه خوب — قابل قبول</span>
-            `;
+            badgeContainer.innerHTML = `<i class="fa-solid fa-medal badge-icon" style="color:#94a3b8;"></i><span class="badge-text" style="color:#94a3b8;">آگاه خوب — قابل قبول</span>`;
         } else if (totalPct >= 40) {
             badgeContainer.style.background = 'rgba(180,120,60,0.15)';
             badgeContainer.style.border = '2px solid rgba(180,120,60,0.4)';
-            badgeContainer.innerHTML = `
-                <i class="fa-solid fa-award badge-icon" style="color:#b4783c;"></i>
-                <span class="badge-text" style="color:#b4783c;">نیاز به یادگیری بیشتر</span>
-            `;
+            badgeContainer.innerHTML = `<i class="fa-solid fa-award badge-icon" style="color:#b4783c;"></i><span class="badge-text" style="color:#b4783c;">نیاز به یادگیری بیشتر</span>`;
         } else {
             badgeContainer.style.background = 'rgba(239,68,68,0.1)';
             badgeContainer.style.border = '2px solid rgba(239,68,68,0.3)';
-            badgeContainer.innerHTML = `
-                <i class="fa-solid fa-rotate-right badge-icon" style="color:var(--danger);"></i>
-                <span class="badge-text" style="color:var(--danger);">پیشنهاد: بازی دوباره</span>
-            `;
+            badgeContainer.innerHTML = `<i class="fa-solid fa-rotate-right badge-icon" style="color:var(--danger);"></i><span class="badge-text" style="color:var(--danger);">پیشنهاد: بازی دوباره</span>`;
         }
     }
 
     // ========================================
-    // COPY MEDICAL FACT
+    // COPY FACT
     // ========================================
     function copyFact() {
         sfxClick();
-        const text = `نکته بهداشتی مهم:\n\nطبق گایدلاین‌های انجمن اورولوژی آمریکا (AUA) و اروپا (EAU)، مشاهده هرگونه تغییر رنگ قرمز، صورتی یا قهوه‌ای در ادرار نیازمند ارجاع فوری به متخصص اورولوژی و انجام آزمایش ادرار است. حتی اگر خون در ادرار موقتی باشد و خودبه‌خود برطرف شود، باز هم باید بررسی شود. تشخیص زودهنگام سرطان مثانه، شانس درمان کامل را به‌طور قابل توجهی افزایش می‌دهد. سیگار کشیدن مهم‌ترین عامل خطر سرطان مثانه است.`;
-
+        const text = `نکته بهداشتی مهم:\n\nطبق گایدلاین‌های انجمن اورولوژی آمریکا (AUA) و اروپا (EAU)، مشاهده هرگونه تغییر رنگ قرمز، صورتی یا قهوه‌ای در ادرار نیازمند ارجاع فوری به متخصص اورولوژی و انجام آزمایش ادرار است. حتی اگر خون در ادرار موقتی باشد و خودبه‌خود برطرف شود، باز هم باید بررسی شود. تشخیص زودهنگام سرطان مثانه، شانس درمان کامل را به‌طور قابل توجهی افزایش می‌دهد. سیگار کشیدن مهم‌ترین عامل خطر سرطان مثانه است.\n\nمنبع: masanehyar.vercel.app`;
         navigator.clipboard.writeText(text).then(() => {
             showToast('پیام بهداشتی کپی شد!', 'success');
         }).catch(() => {
-            // Fallback
             const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
+            ta.value = text; document.body.appendChild(ta);
+            ta.select(); document.execCommand('copy'); ta.remove();
             showToast('پیام بهداشتی کپی شد!', 'success');
         });
     }
 
     // ========================================
-    // COLOR UTILITY FUNCTIONS
+    // COLOR UTILITIES
     // ========================================
-    function lighten(hex, percent) {
-        const num = parseInt(hex.replace('#', ''), 16);
-        const r = Math.min(255, (num >> 16) + Math.round(255 * percent / 100));
-        const g = Math.min(255, ((num >> 8) & 0x00FF) + Math.round(255 * percent / 100));
-        const b = Math.min(255, (num & 0x0000FF) + Math.round(255 * percent / 100));
+    function lighten(hex, pct) {
+        const num = parseInt(hex.replace('#',''),16);
+        const r = Math.min(255, (num>>16) + Math.round(255*pct/100));
+        const g = Math.min(255, ((num>>8)&0xFF) + Math.round(255*pct/100));
+        const b = Math.min(255, (num&0xFF) + Math.round(255*pct/100));
+        return `rgb(${r},${g},${b})`;
+    }
+    function darken(hex, pct) {
+        const num = parseInt(hex.replace('#',''),16);
+        const r = Math.max(0, (num>>16) - Math.round(255*pct/100));
+        const g = Math.max(0, ((num>>8)&0xFF) - Math.round(255*pct/100));
+        const b = Math.max(0, (num&0xFF) - Math.round(255*pct/100));
         return `rgb(${r},${g},${b})`;
     }
 
-    function darken(hex, percent) {
-        const num = parseInt(hex.replace('#', ''), 16);
-        const r = Math.max(0, (num >> 16) - Math.round(255 * percent / 100));
-        const g = Math.max(0, ((num >> 8) & 0x00FF) - Math.round(255 * percent / 100));
-        const b = Math.max(0, (num & 0x0000FF) - Math.round(255 * percent / 100));
-        return `rgb(${r},${g},${b})`;
-    }
-
     // ========================================
-    // INITIALIZATION
+    // INIT
     // ========================================
     document.addEventListener('DOMContentLoaded', () => {
         createParticles();
